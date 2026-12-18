@@ -1,59 +1,82 @@
-# UserManagementAPIWeb
+# UserManagementAPI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+A full-stack user management application featuring a **C# / .NET** API, an **Angular** frontend, and **PostgreSQL** persistence. The project is designed to demonstrate clear separation of concerns, structured data flow between frontend and backend, and best practices for local configuration without exposing credentials.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+- **User management:** create, read, update, and delete (CRUD) operations exposed by the API and consumed by the web interface.
+- **Separation of layers and UI:** domain logic and data access are isolated from the HTTP layer and the presentation layer, making the codebase easier to maintain and evolve.
 
-```bash
-ng serve
-```
+## Architecture
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Backend (.NET / C#)
 
-## Code scaffolding
+Organized into layers to decouple business rules, persistence, and API exposure:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **API (`UserManagementAPI.API`):** controllers, routes, HTTP contracts, OpenAPI/Scalar documentation, and startup configuration.
+- **Domain (`UserManagementAPI.Domain`):** entities, business rules, and core abstractions.
+- **Infrastructure (`UserManagementAPI.Infrastructure`):** PostgreSQL data access, mappings, and external integrations.
 
-```bash
-ng generate component component-name
-```
+### Frontend (Angular)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Structured with reusable **components** and dedicated services for HTTP communication, forms, UI state, and navigation, keeping the interface decoupled from server-side rules.
 
-```bash
-ng generate --help
-```
+## Tech Stack & Versions
 
-## Building
+- **Backend:** C#, .NET 10 (SDK `10.0.100`), OpenAPI + Scalar
+- **Frontend:** Angular 22 (CLI `22.0.5`, component-based architecture)
+- **Database:** PostgreSQL
 
-To build the project run:
+## Running Locally
 
-```bash
-ng build
-```
+### Prerequisites
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- .NET SDK `10.0.100` (or compatible .NET 10 SDK)
+- Node.js and npm compatible with Angular 22
+- PostgreSQL running locally
 
-## Running unit tests
+### 1. Backend and Local Credentials
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Real credentials are not committed to source control; `appsettings.json` keeps placeholders only (such as `CHANGE_ME`). From the project root, configure the connection string using **User Secrets**:
 
 ```bash
-ng e2e
+cd Backend/UserManagementAPI.API
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=UserManagementDB;Username=postgres;Password=YOUR_REAL_PASSWORD"
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+If the database has not been created yet or uses Entity Framework Core migrations, apply them before starting the API (install `dotnet-ef` globally if needed via `dotnet tool install --global dotnet-ef`):
 
-## Additional Resources
+```bash
+dotnet ef database update
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Start the API:
+
+```bash
+dotnet run
+```
+
+The API will be available at `http://localhost:5031`, with interactive API documentation via **Scalar** (when enabled in development).
+
+### 2. Frontend (Angular)
+
+In a new terminal, from the project root:
+
+```bash
+cd Frontend
+npm install
+npm start
+```
+
+The application will be available at `http://localhost:4200/`.
+
+### Checks Before Running
+
+- **API URL:** make sure the base URL configured in your Angular services/environments points to `http://localhost:5031`.
+- **CORS:** verify that the backend CORS policy allows requests from the frontend origin (`http://localhost:4200/`).
+
+## Security and Version Control
+
+- Local secrets stay out of the repository via **User Secrets** (or environment variables).
+- Build artifacts and local dependencies (`bin/`, `obj/`, `node_modules/`, `.angular/`, `dist/`) are ignored by Git.
