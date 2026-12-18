@@ -1,0 +1,40 @@
+@if (toastService.isVisible()) {
+  <div
+    class="toast"
+    [class.toast-success]="toastService.type() === 'success'"
+    [class.toast-error]="toastService.type() === 'error'"
+    role="alert"
+  >
+
+    <div class="toast-content">
+      @if (toastService.type() === 'success') {
+        <div class="toast-icon" aria-hidden="true">
+          ✓
+        </div>
+      }
+
+      @if (toastService.type() === 'error') {
+        <div class="toast-icon" aria-hidden="true">
+          !
+        </div>
+      }
+
+      <div class="toast-message">
+        {{ toastService.message() }}
+      </div>
+
+    </div>
+
+    <div class="toast-actions">
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Fechar notificação"
+        (click)="toastService.hide()"
+      >
+        &times;
+      </button>
+    </div>
+
+  </div>
+}

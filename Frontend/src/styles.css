@@ -1,0 +1,45 @@
+/* ==========================================================================
+   1. RESET & BOX MODEL NORMALIZATION
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. DESIGN TOKENS (CSS VARIABLES)
+   ========================================================================== */
+:root {
+  --primary-color: #4a90e2;
+  --primary-hover: #357abd;
+  --background-global: #f4f7f6;
+  --surface-white: #ffffff;
+  
+  --text-main: #333333;
+  --text-muted: #666666;
+  --text-light: #888888;
+  
+  --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   3. GLOBAL APPLICATION CANVAS (BODY)
+   ========================================================================== */
+body {
+  font-family: var(--font-main);
+  background-color: var(--background-global);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   4. SEMANTIC TYPOGRAPHY INHERITANCE
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-main);
+  font-weight: 600;
+  align-items: center;
+}

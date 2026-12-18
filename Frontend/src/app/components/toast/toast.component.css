@@ -1,0 +1,171 @@
+/* =========================
+   Toast
+   ========================= */
+
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+
+  min-width: 280px;
+  max-width: 400px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding: 16px;
+
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  z-index: 2000;
+
+  animation: toast-slide-in 0.3s ease-out;
+}
+
+
+/* =========================
+   Toast content
+   ========================= */
+
+.toast-content {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex: 1;
+}
+
+
+/* =========================
+   Toast icon
+   ========================= */
+
+.toast-icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   Toast message
+   ========================= */
+
+.toast-message {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+
+/* =========================
+   Success
+   ========================= */
+
+.toast-success {
+  background-color: #28a745;
+}
+
+
+/* =========================
+   Error
+   ========================= */
+
+.toast-error {
+  background-color: #dc3545;
+}
+
+
+/* =========================
+   Actions
+   ========================= */
+
+.toast-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================
+   Close button
+   ========================= */
+
+.toast-close {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  font-size: 1.4rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================
+   Animation
+   ========================= */
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 480px) {
+  .toast {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+
+    min-width: auto;
+    max-width: none;
+  }
+}
